@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+export RUSTUP_TOOLCHAIN=1.98.1
+git submodule update --init --recursive
+if [ "$(uname -s)" = Darwin ]; then
+  sqlite=$(brew --prefix sqlite)
+  export CXXFLAGS="-I$sqlite/include ${CXXFLAGS-}"
+  export LDFLAGS="-L$sqlite/lib ${LDFLAGS-}"
+fi
+cmake --preset macos-default-relwithdebinfo
+cmake --build --preset macos-default-relwithdebinfo --parallel "${CMAKE_BUILD_PARALLEL_LEVEL:-3}"
+uv run --isolated --no-project --with-requirements tools/requirements-live-debug.txt python3 -m unittest discover -s tests -p 'test_*.py'
