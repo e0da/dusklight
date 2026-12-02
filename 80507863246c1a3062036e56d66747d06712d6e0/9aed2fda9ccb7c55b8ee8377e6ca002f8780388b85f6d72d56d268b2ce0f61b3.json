@@ -1,0 +1,47 @@
+{
+  "arch": "arm64",
+  "base": "068fd5b9d8ab7ed3d01a3bc9daa9799c9c1d5ec4",
+  "clean": true,
+  "command": [
+    "sh",
+    "scripts/local-checks"
+  ],
+  "head": "70c1eb00963e33213a0602611088749c95710708",
+  "history_checks": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "068fd5b9d8ab7ed3d01a3bc9daa9799c9c1d5ec4",
+        "70c1eb00963e33213a0602611088749c95710708"
+      ],
+      "result": 0
+    },
+    {
+      "command": [
+        "gitleaks",
+        "git",
+        "--redact=100",
+        "--no-banner",
+        "--log-opts=068fd5b9d8ab7ed3d01a3bc9daa9799c9c1d5ec4..70c1eb00963e33213a0602611088749c95710708"
+      ],
+      "result": 0
+    }
+  ],
+  "host": "forge",
+  "platform": "Darwin",
+  "prepare": [],
+  "profile": "e0da-local-v1",
+  "result": 0,
+  "tested_head": "70c1eb00963e33213a0602611088749c95710708",
+  "tools": {
+    "clang++ --version": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+    "cmake --version": "cmake version 4.4.3\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+    "gitleaks version": "8.30.1",
+    "ninja --version": "1.13.2",
+    "uv --version": "uv 0.12.13 (Homebrew 2026-09-10 aarch64-apple-darwin)"
+  },
+  "tree": "80507863246c1a3062036e56d66747d06712d6e0",
+  "verified_at": "2026-12-02T01:12:59.736433+00:00"
+}
