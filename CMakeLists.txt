@@ -635,10 +635,19 @@ if (APPLE)
             XCODE_ATTRIBUTE_ENABLE_HARDENED_RUNTIME "YES")
     endif ()
     set_target_properties(dusklight PROPERTIES ${_apple_bundle_properties})
+    set(_channel_catalog_dir "$<TARGET_BUNDLE_DIR:dusklight>")
+    if (CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+        set(_channel_catalog_dir "$<TARGET_BUNDLE_CONTENT_DIR:dusklight>/Resources")
+        add_custom_command(TARGET dusklight POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E rm -f
+                "$<TARGET_BUNDLE_DIR:dusklight>/channel-catalog.json"
+            VERBATIM)
+    endif ()
     add_custom_command(TARGET dusklight POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${_channel_catalog_dir}"
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
             "${CMAKE_CURRENT_SOURCE_DIR}/config/channels.json"
-            "$<TARGET_BUNDLE_DIR:dusklight>/channel-catalog.json"
+            "${_channel_catalog_dir}/channel-catalog.json"
         VERBATIM)
 
     if (CMAKE_SYSTEM_NAME STREQUAL "Darwin" AND NOT "${CMAKE_GENERATOR}" STREQUAL "Xcode")

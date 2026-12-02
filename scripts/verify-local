@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+trap 'exit 1' HUP INT TERM
+
+revision=54ada55f2afc7b32cc6cc4156bed24701ec3525b
+digest=5f5c7452c8cd679c9ab7d90c9e32f78e6dd74dc04468f11e09c79f4de275e6ee
+curl -fsSL "https://raw.githubusercontent.com/e0da/actions/$revision/tools/local-verification.py" -o "$tmp/verify.py"
+printf '%s  %s\n' "$digest" "$tmp/verify.py" | shasum -a 256 -c - >&2
+
+mise exec github:gitleaks/gitleaks@8.30.1 -- python3 "$tmp/verify.py" \
+  --base origin/main --tool-version 'cmake --version' --tool-version 'ninja --version' --tool-version 'clang++ --version' --tool-version 'uv --version' \
+  "$@" -- sh scripts/local-checks

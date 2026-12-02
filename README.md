@@ -56,3 +56,14 @@ Special thanks to the [TP decompilation](https://github.com/zeldaret/tp) team, t
         <img src="assets/aurora-powered.png" alt="Powered by Aurora" width="800">
     </a>
 </div>
+
+## Local verification
+
+Run `scripts/verify-local` with mise and Python 3 available. Builds the macOS configuration and exercises the Python release and debug tests.
+The command checks a committed candidate in a disposable checkout and scans
+its Git history for secrets.
+
+After pushing the candidate, run
+`scripts/verify-local --publish-to e0da/dusklight --branch <branch>` to publish
+the receipt and the `verification` status for that exact head. Verify every
+head in the selected merge prefix.
